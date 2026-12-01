@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-with-storage
+  namespace: lab-6-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-with-storage
+  template:
+    metadata:
+      labels:
+        app: model-with-storage
+    spec:
+      containers:
+        - name: model-with-storage
+          image: ml-lab-5.1:1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MODEL_PATH
+              value: /data/model.joblib
+          volumeMounts:
+            - name: model-data
+              mountPath: /data
+          ports:
+            - containerPort: 8000
+      volumes:
+        - name: model-data
+          persistentVolumeClaim:
+            claimName: lab-6-1-pvc

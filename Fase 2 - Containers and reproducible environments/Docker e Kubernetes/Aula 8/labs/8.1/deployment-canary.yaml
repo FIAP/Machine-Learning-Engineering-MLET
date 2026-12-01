@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-canary
+  namespace: lab-8-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-release
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: model-release
+        track: canary
+    spec:
+      containers:
+        - name: model
+          image: ml-lab-5.1:2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000

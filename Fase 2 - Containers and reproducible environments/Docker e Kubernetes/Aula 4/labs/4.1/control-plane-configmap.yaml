@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: control-plane-components
+  namespace: lab-4-1
+data:
+  etcd: "Armazena estado do cluster"
+  api_server: "Ponto de entrada de requisicoes"
+  scheduler: "Atribui pods aos nodes"
+  controller_manager: "Mantem estado desejado"

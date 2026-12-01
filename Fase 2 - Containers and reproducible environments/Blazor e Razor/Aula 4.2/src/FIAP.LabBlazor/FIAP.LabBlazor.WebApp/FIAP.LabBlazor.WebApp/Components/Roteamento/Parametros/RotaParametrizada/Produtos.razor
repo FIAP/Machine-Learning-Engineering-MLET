@@ -1,0 +1,53 @@
+﻿@page "/produtos"
+@inject IProdutoServico ProdutoServico
+@attribute [StreamRendering]
+
+<PageTitle>Produtos</PageTitle>
+
+<h3>Produtos</h3>
+
+@if (produtos == null)
+{
+    <p>Carregando produtos...</p>
+}
+else if (produtos.Count == 0)
+{
+    <p>Nenhum produto encontrado.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var produto in produtos)
+            {
+                <tr>
+                    <td>@produto.Id</td>
+                    <td>@produto.Nome</td>
+                    <td>@produto.Preco.ToString("C")</td>
+                    <td>
+                        <NavLink class="btn btn-primary btn-sm" href="@($"/produtos/{produto.Id}")">
+                            Detalhes
+                        </NavLink>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private IReadOnlyList<Produto>? produtos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        produtos = await ProdutoServico.ObterTodosAsync();
+    }
+}

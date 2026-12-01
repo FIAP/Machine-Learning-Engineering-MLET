@@ -1,0 +1,48 @@
+﻿@rendermode @(new InteractiveServerRenderMode(false))
+@implements IDisposable
+
+<h3>Ciclo de Vida</h3>
+
+<strong>Contador: @Contador</strong>
+
+@code {
+    [Parameter]
+    public int Contador { get; set; }
+
+    private void RegistrarEvento(string nomeEvento)
+    {
+        Console.WriteLine(nomeEvento);
+    }
+
+    protected override void OnInitialized()
+    {
+        RegistrarEvento("OnInitialized");
+    }
+
+    protected override void OnParametersSet()
+    {
+        RegistrarEvento($"\nOnParametersSet (Contador: {Contador})");
+    }
+
+    protected override bool ShouldRender()
+    {
+        if (Contador == 3)
+        {
+            RegistrarEvento("ShouldRender: Não");
+            return false;
+        }
+
+        RegistrarEvento("ShouldRender: Sim");
+        return true;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        RegistrarEvento($"OnAfterRender (Primeira: {firstRender})");
+    }
+
+    public void Dispose()
+    {
+        RegistrarEvento($"Dispose");
+    }
+}

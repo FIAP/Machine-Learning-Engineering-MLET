@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-challenger
+  namespace: lab-7-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-service
+      track: challenger
+  template:
+    metadata:
+      labels:
+        app: model-service
+        track: challenger
+        model_version: v2.0.0
+    spec:
+      containers:
+        - name: model-service
+          image: ml-lab-5.1:2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000

@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: "1.0.0"
+    image: ml-lab-3.2:1.0.0
+    environment:
+      APP_VERSION: "1.0.0"
+      MODEL_FACTOR: "2.0"
+    ports:
+      - "8000:8000"

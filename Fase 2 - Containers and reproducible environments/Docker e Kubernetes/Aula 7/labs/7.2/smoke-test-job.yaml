@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cicd-inference-smoke-test
+  namespace: lab-7-2
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke
+          image: curlimages/curl:8.8.0
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              curl -sSf "http://cicd-inference/" >/dev/null
+              curl -sSf -X POST "http://cicd-inference/predict" \
+                -H "Content-Type: application/json" \
+                -d '{"value": 7}' >/dev/null
+              echo "smoke-test: ok"

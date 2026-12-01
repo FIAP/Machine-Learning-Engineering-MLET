@@ -1,0 +1,18 @@
+﻿@typeparam T
+
+<ul class="list-group">
+    @foreach (var item in Items)
+    {
+        <li class="list-group-item">
+            @ItemTemplate(item)
+        </li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired]
+    public IEnumerable<T> Items { get; set; }
+
+    [Parameter, EditorRequired]
+    public RenderFragment<T> ItemTemplate { get; set; } = default!;
+}

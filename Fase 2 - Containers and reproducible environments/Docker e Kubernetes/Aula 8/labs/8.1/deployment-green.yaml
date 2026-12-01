@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-green
+  namespace: lab-8-1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: model-release
+      color: green
+  template:
+    metadata:
+      labels:
+        app: model-release
+        color: green
+    spec:
+      containers:
+        - name: model
+          image: ml-lab-5.1:2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000

@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-feature-pipeline
+  namespace: lab-4-3
+spec:
+  schedule: "*/30 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: feature-pipeline
+              image: python:3.12-slim
+              command: ["python", "-c"]
+              args:
+                - |
+                  print("Executando pipeline simplificado de features para inferencia")

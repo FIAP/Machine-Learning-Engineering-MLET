@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: lab-8-2
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets: ["localhost:9090"]
+
+      - job_name: model-monitoring-lab-8-3
+        metrics_path: /metrics
+        static_configs:
+          - targets: ["model-monitoring.lab-8-3.svc.cluster.local:80"]

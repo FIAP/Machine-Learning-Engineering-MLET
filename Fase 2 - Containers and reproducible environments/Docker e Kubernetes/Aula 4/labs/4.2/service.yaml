@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: inference-service
+  namespace: lab-4-2
+spec:
+  type: ClusterIP
+  selector:
+    app: inference-deployment
+  ports:
+    - port: 80
+      targetPort: 8000

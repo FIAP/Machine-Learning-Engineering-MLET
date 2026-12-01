@@ -1,0 +1,15 @@
+﻿@page "/navegacao"
+@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
+
+<PageTitle>Navegação</PageTitle>
+
+<h1>Navegacao</h1>
+
+<button class="btn btn-primary" @onclick="Salvar">Salvar</button>
+
+@code {
+    public void Salvar(){
+        NavigationManager.NavigateTo("/produtos");
+    }
+}

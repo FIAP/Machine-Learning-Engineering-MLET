@@ -1,0 +1,11 @@
+cluster_name       = "fiap-ml-local"
+kubernetes_version = "v1.30.2"
+driver             = "docker"
+cpus               = 2
+memory             = "4096mb"
+nodes              = 1
+
+addons = [
+  "default-storageclass",
+  "storage-provisioner"
+]

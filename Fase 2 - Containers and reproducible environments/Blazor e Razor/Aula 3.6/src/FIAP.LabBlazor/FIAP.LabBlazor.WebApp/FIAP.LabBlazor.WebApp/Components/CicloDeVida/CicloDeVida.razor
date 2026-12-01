@@ -1,0 +1,17 @@
+﻿@page "/ciclo-vida"
+@rendermode @(new InteractiveServerRenderMode(false))
+
+<CicloDeVidaFilho Contador="@contador" />
+
+<button class="btn btn-primary mb-3" @onclick="IncrementarContador">
+    Incrementar Contador
+</button>
+
+@code {
+    private int contador = 0;
+
+    private void IncrementarContador()
+    {
+        contador++;
+    }
+}

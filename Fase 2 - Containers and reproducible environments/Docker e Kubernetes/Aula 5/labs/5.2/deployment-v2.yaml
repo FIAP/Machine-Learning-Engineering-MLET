@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-api
+  namespace: lab-5-2
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: model-api
+  template:
+    metadata:
+      labels:
+        app: model-api
+        version: v2
+    spec:
+      containers:
+        - name: model-api
+          image: ml-lab-5.1:2.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MODEL_PATH
+              value: model.joblib
+          ports:
+            - containerPort: 8000

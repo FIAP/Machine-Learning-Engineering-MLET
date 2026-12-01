@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-inference
+  namespace: lab-7-2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cicd-inference
+  template:
+    metadata:
+      labels:
+        app: cicd-inference
+    spec:
+      containers:
+        - name: cicd-inference
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000

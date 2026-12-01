@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: inference-pod
+  namespace: lab-4-2
+  labels:
+    app: inference
+spec:
+  containers:
+    - name: inference
+      image: ml-lab-5.1:1.0.0
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 8000

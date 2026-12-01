@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FIAP.LabBlazor.WebApp/FIAP.LabBlazor.WebApp.Client/FIAP.LabBlazor.WebApp.Client.csproj" />
+  <Project Path="FIAP.LabBlazor.WebApp/FIAP.LabBlazor.WebApp/FIAP.LabBlazor.WebApp.csproj" />
+</Solution>

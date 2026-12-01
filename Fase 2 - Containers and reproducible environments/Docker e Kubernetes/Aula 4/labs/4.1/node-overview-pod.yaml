@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: node-overview
+  namespace: lab-4-1
+  labels:
+    app: node-overview
+spec:
+  containers:
+    - name: kubernetes-node-view
+      image: busybox:1.36
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          echo "Worker node executando workload";
+          sleep 3600

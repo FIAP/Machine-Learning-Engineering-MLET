@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-champion
+  namespace: lab-7-3
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: model-service
+      track: champion
+  template:
+    metadata:
+      labels:
+        app: model-service
+        track: champion
+        model_version: v1.0.0
+    spec:
+      containers:
+        - name: model-service
+          image: ml-lab-5.1:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000

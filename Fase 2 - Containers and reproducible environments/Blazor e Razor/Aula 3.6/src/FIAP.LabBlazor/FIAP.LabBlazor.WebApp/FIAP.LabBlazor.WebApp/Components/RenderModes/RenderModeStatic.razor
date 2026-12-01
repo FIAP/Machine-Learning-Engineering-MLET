@@ -1,0 +1,32 @@
+﻿@page "/render-static"
+
+<PageTitle>Static - SSR</PageTitle>
+
+<h1>Static - SSR</h1>
+
+<div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="toggleSwitch"
+           checked="@estaAtivo" @onchange="AlterarStatus" />
+    <label class="form-check-label" for="toggleSwitch">
+        @(estaAtivo ? "Ligado" : "Desligado")
+    </label>
+</div>
+
+@if (estaAtivo)
+{
+    <div class="alert alert-success mt-3">
+        O switch está <strong>Ligado</strong>!
+    </div>
+}
+else
+{
+    <div class="alert alert-danger mt-3">
+        O switch está <strong>Desligado</strong>.
+    </div>
+}
+
+@code {
+    private bool estaAtivo = false;
+
+    private void AlterarStatus() => estaAtivo = !estaAtivo;
+}

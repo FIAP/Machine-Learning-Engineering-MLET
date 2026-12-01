@@ -1,0 +1,80 @@
+name: lab-7-2-cd
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "labs/5.1/**"
+      - "labs/7.2/**"
+      - ".github/workflows/lab-7-2-cd.yaml"
+  workflow_dispatch:
+
+env:
+  IMAGE_REPOSITORY: ghcr.io/${{ github.repository_owner }}/ml-lab-5-1
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_tag: ${{ steps.meta.outputs.image_tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set image metadata
+        id: meta
+        run: |
+          echo "image_tag=${GITHUB_SHA}" >> "${GITHUB_OUTPUT}"
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: labs/5.1
+          push: true
+          tags: |
+            ${{ env.IMAGE_REPOSITORY }}:${{ steps.meta.outputs.image_tag }}
+            ${{ env.IMAGE_REPOSITORY }}:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    if: ${{ secrets.KUBE_CONFIG != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set kubeconfig
+        run: |
+          mkdir -p "${HOME}/.kube"
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 --decode > "${HOME}/.kube/config"
+
+      - name: Render deployment image
+        run: |
+          IMAGE="${{ env.IMAGE_REPOSITORY }}:${{ needs.build-and-push.outputs.image_tag }}"
+          sed "s|IMAGE_PLACEHOLDER|${IMAGE}|g" labs/7.2/deployment-ghcr.yaml > /tmp/deployment.yaml
+
+      - name: Deploy manifests
+        run: |
+          kubectl apply -f labs/7.2/namespace.yaml
+          kubectl apply -f /tmp/deployment.yaml
+          kubectl apply -f labs/7.2/service.yaml
+          kubectl -n lab-7-2 rollout status deployment/cicd-inference --timeout=180s
+
+  explain-missing-kubeconfig:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    if: ${{ secrets.KUBE_CONFIG == '' }}
+    steps:
+      - name: Explain how to enable deploy
+        run: |
+          echo "Deploy pulado: defina o secret KUBE_CONFIG (base64 do kubeconfig) para habilitar CD."

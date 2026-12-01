@@ -1,0 +1,47 @@
+﻿@page "/query-string"
+@page "/query-string/{id:int}"
+
+<PageTitle>Rota e Query String</PageTitle>
+
+<h1>Rota e Query String</h1>
+    
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>Parâmetros Recebidos</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>ID da Rota:</strong> @(Id > 0 ? Id.ToString() : "Não informado")</p>
+        <p><strong>Nome (Query String):</strong> @(Nome ?? "Não informado")</p>
+        <p><strong>Categoria (Query String):</strong> @(Categoria ?? "Não informado")</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Exemplos de URLs</h5>
+    </div>
+    <div class="card-body">
+        <ul>
+            <li><NavLink href="/query-string">Sem parâmetros</NavLink></li>
+            <li><NavLink href="/query-string/123">Com ID na rota (123)</NavLink></li>
+            <li><NavLink href="/query-string?nome=João&categoria=Admin">Com query string</NavLink></li>
+            <li><NavLink href="/query-string/456?nome=Maria&categoria=User">Com rota e query string</NavLink></li>
+        </ul>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; } = 0;
+
+    [SupplyParameterFromQuery]
+    public string? Nome { get; set; }
+
+    [SupplyParameterFromQuery]
+    public string? Categoria { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Console.WriteLine($"Componente inicializado - ID: {Id}, Nome: {Nome}, Categoria: {Categoria}");
+    }
+}

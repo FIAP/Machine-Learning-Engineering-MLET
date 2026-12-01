@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secure-inference
+  namespace: lab-6-2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secure-inference
+  template:
+    metadata:
+      labels:
+        app: secure-inference
+    spec:
+      containers:
+        - name: secure-inference
+          image: ml-lab-3.3:1.0.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: ml-config
+            - secretRef:
+                name: ml-secrets
+          ports:
+            - containerPort: 8000

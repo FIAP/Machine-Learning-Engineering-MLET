@@ -1,0 +1,30 @@
+﻿@page "/produtos/{Id:int}"
+@inject IProdutoServico ProdutoServico
+
+<PageTitle>Detalhes do Produto</PageTitle>
+
+<h3>Detalhes do Produto</h3>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@produto.Nome</h5>
+        <p class="card-text"><strong>ID:</strong> @produto.Id</p>
+        <p class="card-text"><strong>Preço:</strong> @produto.Preco.ToString("C")</p>
+    </div>
+</div>
+    
+<NavLink class="btn btn-secondary mt-3" href="produtos">
+    Voltar para Produtos
+</NavLink>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Produto? produto;
+
+    protected override async Task OnInitializedAsync()
+    {
+        produto = await ProdutoServico.ObterPorIdAsync(Id);
+    }
+}

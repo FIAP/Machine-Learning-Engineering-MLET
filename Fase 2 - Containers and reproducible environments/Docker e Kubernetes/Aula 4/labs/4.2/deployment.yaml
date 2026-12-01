@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference-deployment
+  namespace: lab-4-2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inference-deployment
+  template:
+    metadata:
+      labels:
+        app: inference-deployment
+    spec:
+      containers:
+        - name: inference
+          image: ml-lab-5.1:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000

@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: batch-inference
+  namespace: lab-4-3
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: batch-inference
+          image: python:3.12-slim
+          command: ["python", "-c"]
+          args:
+            - |
+              values = [1, 2, 3, 4, 5]
+              preds = [v * 2 for v in values]
+              print({"batch_input": values, "batch_prediction": preds})

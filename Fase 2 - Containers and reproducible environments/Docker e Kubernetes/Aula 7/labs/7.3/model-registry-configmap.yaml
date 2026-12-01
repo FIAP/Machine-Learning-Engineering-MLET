@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: model-registry
+  namespace: lab-7-3
+data:
+  champion_model: "v1.0.0"
+  challenger_model: "v2.0.0"
+  promoted_by: "mlops-pipeline"

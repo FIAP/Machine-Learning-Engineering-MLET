@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: model-alert-rules
+  namespace: lab-8-3
+data:
+  rules.yaml: |
+    groups:
+      - name: model_monitoring
+        rules:
+          - alert: HighInferenceErrorRate
+            expr: rate(model_errors_total[5m]) > 0.05
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Taxa de erro de inferencia acima do esperado"
+          - alert: HighDriftEvents
+            expr: increase(model_drift_events_total[10m]) > 5
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Eventos de drift acima do limite"
+          - alert: HighP95Latency
+            expr: histogram_quantile(0.95, sum(rate(model_inference_latency_seconds_bucket[5m])) by (le)) > 0.2
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Latencia p95 acima de 200ms"
