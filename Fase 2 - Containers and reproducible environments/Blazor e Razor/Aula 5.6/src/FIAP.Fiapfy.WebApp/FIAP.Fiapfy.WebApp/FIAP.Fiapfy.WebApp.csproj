@@ -13,7 +13,7 @@
 		<ProjectReference Include="..\..\FIAP.Fiapfy.Dominio\FIAP.Fiapfy.Dominio.csproj" />
 		<ProjectReference Include="..\..\FIAP.Fiapfy.Infra\FIAP.Fiapfy.Infra.csproj" />
 		<ProjectReference Include="..\FIAP.Fiapfy.WebApp.Client\FIAP.Fiapfy.WebApp.Client.csproj" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.5" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.14" />
 		<PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.5" />
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.5" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.5" />
